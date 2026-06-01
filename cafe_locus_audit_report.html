@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Locus — Instagram Audit Report | Skill Star Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0b08;
+    --surface: #161310;
+    --card: #1e1a15;
+    --border: #2e2820;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --red: #e05c4b;
+    --green: #5cb88a;
+    --amber: #e09a3a;
+    --text: #f0ead8;
+    --muted: #8c7e68;
+    --accent: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 60% 40%, #2a1f0e 0%, #0d0b08 70%);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+    pointer-events: none;
+  }
+
+  .agency-badge {
+    background: var(--gold);
+    color: #0d0b08;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 50px;
+  }
+
+  .cover-logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .cover h1 span { color: var(--gold); }
+
+  .cover-sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 50px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-item .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .cover-meta-item .lbl {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+    opacity: 0.5;
+  }
+
+  .prepared-by {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .prepared-by strong { color: var(--gold); }
+
+  /* SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 30px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 60px 0;
+  }
+
+  /* SCORE CARD */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .score-card.good::after { background: var(--green); }
+  .score-card.average::after { background: var(--amber); }
+  .score-card.weak::after { background: var(--red); }
+
+  .score-card .metric {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .score-card .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .score-card.good .value { color: var(--green); }
+  .score-card.average .value { color: var(--amber); }
+  .score-card.weak .value { color: var(--red); }
+
+  .score-card .tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .score-card.good .tag { background: rgba(92,184,138,0.12); color: var(--green); }
+  .score-card.average .tag { background: rgba(224,154,58,0.12); color: var(--amber); }
+  .score-card.weak .tag { background: rgba(224,92,75,0.12); color: var(--red); }
+
+  /* REEL TABLE */
+  .reel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+
+  .reel-table th {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reel-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(46,40,32,0.5);
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .reel-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .views-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bar-bg {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gold);
+  }
+
+  .bar-fill.high { background: var(--green); }
+  .bar-fill.mid { background: var(--amber); }
+  .bar-fill.low { background: var(--red); }
+
+  /* WEAKNESS CARDS */
+  .weakness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .weakness-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+    padding: 22px;
+  }
+
+  .weakness-card.warn {
+    border-left-color: var(--amber);
+  }
+
+  .weakness-card .wc-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .weakness-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .weakness-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* OPPORTUNITY CARDS */
+  .opp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .opp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .opp-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    opacity: 0.3;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .opp-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .opp-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .service-icon {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  .service-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--gold-light);
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stag {
+    font-size: 10px;
+    padding: 3px 9px;
+    background: rgba(201,168,76,0.08);
+    color: var(--gold);
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  /* BENCHMARK */
+  .benchmark-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .benchmark-row:last-child { border-bottom: none; }
+
+  .benchmark-label {
+    width: 160px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .benchmark-bar-wrap {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .b-bar {
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .b-bar.locus { background: var(--amber); }
+  .b-bar.industry { background: var(--green); opacity: 0.4; }
+
+  .benchmark-val {
+    font-size: 13px;
+    font-weight: 500;
+    width: 60px;
+    text-align: right;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, #1a1408 0%, #0d0b08 100%);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 50px 40px;
+    text-align: center;
+    margin: 0 30px 60px;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    margin-bottom: 14px;
+    color: var(--gold-light);
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #0d0b08;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .insight-box strong { color: var(--gold); }
+
+  /* HIGHLIGHT ROW */
+  .highlight-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .highlight-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .highlight-pill .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  .highlight-pill .dot.red { background: var(--red); }
+  .highlight-pill .dot.amber { background: var(--amber); }
+
+  @media (max-width: 600px) {
+    .cover-meta { gap: 24px; }
+    .cta-section { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="agency-badge">Skill Star Digital Solutions</div>
+  <div class="cover-logo">LOCUS</div>
+  <p class="cover-sub">Instagram Performance Audit</p>
+  <h1>Cafe <span>Locus</span><br>Brand Report</h1>
+  <div style="margin: 20px 0 40px;">
+    <div class="divider"></div>
+    <p style="font-size:13px; color:var(--muted); letter-spacing:1px;">Café · Bakehouse · Pâtisserie · Coimbatore</p>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="val">3,498</div>
+      <div class="lbl">Followers</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">76</div>
+      <div class="lbl">Posts</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">~8.2K</div>
+      <div class="lbl">Avg Reel Views</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">~2.3%</div>
+      <div class="lbl">Eng. Rate</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <p class="prepared-by">Prepared by <strong>Skill Star Digital Solutions</strong> · June 2026</p>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section">
+  <p class="section-label">Section 01</p>
+  <h2 class="section-title">Account Overview</h2>
+
+  <div class="insight-box">
+    <strong>Summary:</strong> Cafe Locus has strong visual content and a clear brand identity. However, with only 3,498 followers and an average engagement rate of ~2.3%, the account is significantly underperforming relative to its content quality. The gap between content effort and audience growth is the core problem to solve.
+  </div>
+
+  <div class="score-grid">
+    <div class="score-card good">
+      <div class="metric">Followers</div>
+      <div class="value">3.5K</div>
+      <div class="tag">Growing</div>
+    </div>
+    <div class="score-card average">
+      <div class="metric">Avg Reel Views</div>
+      <div class="value">8.2K</div>
+      <div class="tag">Moderate</div>
+    </div>
+    <div class="score-card weak">
+      <div class="metric">Engagement Rate</div>
+      <div class="value">2.3%</div>
+      <div class="tag">Below Target</div>
+    </div>
+    <div class="score-card average">
+      <div class="metric">Posts</div>
+      <div class="value">76</div>
+      <div class="tag">Consistent</div>
+    </div>
+    <div class="score-card weak">
+      <div class="metric">Following</div>
+      <div class="value">6</div>
+      <div class="tag">Too Low</div>
+    </div>
+    <div class="score-card good">
+      <div class="metric">Content Quality</div>
+      <div class="value">High</div>
+      <div class="tag">Strong</div>
+    </div>
+  </div>
+
+  <div class="highlight-row">
+    <div class="highlight-pill"><span class="dot"></span> Best Reel: 34.9K views</div>
+    <div class="highlight-pill"><span class="dot"></span> Strong post: 33.5K views</div>
+    <div class="highlight-pill"><span class="dot amber"></span> Most reels avg 3K–6K</div>
+    <div class="highlight-pill"><span class="dot red"></span> Low comment volume</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- REEL PERFORMANCE -->
+<div class="section">
+  <p class="section-label">Section 02</p>
+  <h2 class="section-title">Reel Performance Analysis</h2>
+
+  <div class="insight-box">
+    <strong>Key Finding:</strong> Top-performing reels (Pain au Chocolat: 34.9K, Behind the Name: 15.3K, We're Open: 31.7K) all share a story-driven or product-reveal format. Lower-performing reels lack a clear hook or CTA in the first 3 seconds.
+  </div>
+
+  <table class="reel-table">
+    <thead>
+      <tr>
+        <th>Content Type</th>
+        <th>Views</th>
+        <th>Performance</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pain au Chocolat (product reveal)</td>
+        <td>
+          <div class="views-bar">
+            34.9K
+            <div class="bar-bg"><div class="bar-fill high" style="width:100%"></div></div>
+          </div>
+        </td>
+        <td>Best Performer</td>
+        <td style="color:var(--green)">★ Top</td>
+      </tr>
+      <tr>
+        <td>We're Open (ambience)</td>
+        <td>
+          <div class="views-bar">
+            31.7K
+            <div class="bar-bg"><div class="bar-fill high" style="width:91%"></div></div>
+          </div>
+        </td>
+        <td>Very Strong</td>
+        <td style="color:var(--green)">★ Top</td>
+      </tr>
+      <tr>
+        <td>Guest collab / people</td>
+        <td>
+          <div class="views-bar">
+            33.5K
+            <div class="bar-bg"><div class="bar-fill high" style="width:96%"></div></div>
+          </div>
+        </td>
+        <td>Very Strong</td>
+        <td style="color:var(--green)">★ Top</td>
+      </tr>
+      <tr>
+        <td>Behind the Name (brand story)</td>
+        <td>
+          <div class="views-bar">
+            15.3K
+            <div class="bar-bg"><div class="bar-fill mid" style="width:44%"></div></div>
+          </div>
+        </td>
+        <td>Above Average</td>
+        <td style="color:var(--amber)">◈ Mid</td>
+      </tr>
+      <tr>
+        <td>Coffee pour-over process</td>
+        <td>
+          <div class="views-bar">
+            17.5K
+            <div class="bar-bg"><div class="bar-fill mid" style="width:50%"></div></div>
+          </div>
+        </td>
+        <td>Above Average</td>
+        <td style="color:var(--amber)">◈ Mid</td>
+      </tr>
+      <tr>
+        <td>Kitchen / team reels</td>
+        <td>
+          <div class="views-bar">
+            11–12K
+            <div class="bar-bg"><div class="bar-fill mid" style="width:33%"></div></div>
+          </div>
+        </td>
+        <td>Average</td>
+        <td style="color:var(--amber)">◈ Mid</td>
+      </tr>
+      <tr>
+        <td>Standard food shots</td>
+        <td>
+          <div class="views-bar">
+            3–6K
+            <div class="bar-bg"><div class="bar-fill low" style="width:15%"></div></div>
+          </div>
+        </td>
+        <td>Below Average</td>
+        <td style="color:var(--red)">✕ Low</td>
+      </tr>
+      <tr>
+        <td>Static food plates</td>
+        <td>
+          <div class="views-bar">
+            2.6–3.4K
+            <div class="bar-bg"><div class="bar-fill low" style="width:9%"></div></div>
+          </div>
+        </td>
+        <td>Underperforming</td>
+        <td style="color:var(--red)">✕ Low</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box">
+    <strong>Average Views across all reels: ~8,200</strong> — This is 2.3× their follower count which shows good reach potential, but the engagement (likes, comments, saves) is not converting that reach into followers or loyal audience.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- WEAKNESSES -->
+<div class="section">
+  <p class="section-label">Section 03</p>
+  <h2 class="section-title">Identified Weaknesses</h2>
+
+  <div class="weakness-grid">
+    <div class="weakness-card">
+      <div class="wc-icon">👥</div>
+      <h4>Low Follower Count</h4>
+      <p>3,498 followers for a 76-post account with strong content is a clear growth bottleneck. Organic reach alone is insufficient for a local café brand.</p>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-icon">💬</div>
+      <h4>Weak Comment Engagement</h4>
+      <p>Reels receive views but comments are minimal. No CTAs like "tag a friend", "comment your order" or polls being used to drive interaction.</p>
+    </div>
+    <div class="weakness-card warn">
+      <div class="wc-icon">📝</div>
+      <h4>Caption Strategy Missing</h4>
+      <p>Captions are too short or generic. No hooks in the first 125 characters. No storytelling, no discovery keywords like "cafe Coimbatore" or "bakehouse Tamil Nadu".</p>
+    </div>
+    <div class="weakness-card warn">
+      <div class="wc-icon">#️⃣</div>
+      <h4>Hashtag Gap</h4>
+      <p>No visible mix of niche + mid-size hashtags. Missing local discovery tags like #coimbatorecafe #coffeeTamilNadu that drive foot traffic from nearby audiences.</p>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-icon">📣</div>
+      <h4>No Paid Amplification</h4>
+      <p>Strong content like the 34.9K Pain au Chocolat reel was never boosted. Even ₹500–₹1000 in targeted ads could have multiplied that reach by 5–10×.</p>
+    </div>
+    <div class="weakness-card warn">
+      <div class="wc-icon">🔄</div>
+      <h4>Inconsistent Content Mix</h4>
+      <p>Too many similar food-shot reels. Missing: customer testimonials, behind-the-scenes series, seasonal menu reveals, and user-generated content strategy.</p>
+    </div>
+    <div class="weakness-card">
+      <div class="wc-icon">🔗</div>
+      <h4>Only 6 Following</h4>
+      <p>Following zero local influencers, food bloggers, or community accounts limits discoverability and collaboration opportunities in Coimbatore.</p>
+    </div>
+    <div class="weakness-card warn">
+      <div class="wc-icon">📍</div>
+      <h4>Location Tags Underused</h4>
+      <p>Geo-tagging in reels and posts is inconsistent. Every post should tag Coimbatore and the café location to appear in local explore feeds.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- BENCHMARK -->
+<div class="section">
+  <p class="section-label">Section 04</p>
+  <h2 class="section-title">Benchmark vs Industry Average</h2>
+  <p style="font-size:14px; color:var(--muted); margin-bottom:30px;">Compared against similar-sized café & F&B accounts in Tier 2 Indian cities.</p>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Engagement Rate</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 23%"></div>
+      <div class="b-bar industry" style="width: 50%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--amber)">2.3%</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">vs 5% target</div>
+  </div>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Reel Avg Views</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 55%"></div>
+      <div class="b-bar industry" style="width: 40%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--green)">8.2K</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">Above avg ✓</div>
+  </div>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Follower Growth / Mo</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 20%"></div>
+      <div class="b-bar industry" style="width: 60%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--red)">~50</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">vs 200+ target</div>
+  </div>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Caption Length</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 15%"></div>
+      <div class="b-bar industry" style="width: 70%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--red)">Short</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">Needs strategy</div>
+  </div>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Hashtag Usage</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 20%"></div>
+      <div class="b-bar industry" style="width: 65%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--red)">Weak</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">3–10 mix needed</div>
+  </div>
+
+  <div class="benchmark-row">
+    <div class="benchmark-label">Content Variety</div>
+    <div class="benchmark-bar-wrap">
+      <div class="b-bar locus" style="width: 40%"></div>
+      <div class="b-bar industry" style="width: 70%"></div>
+    </div>
+    <div class="benchmark-val" style="color:var(--amber)">Moderate</div>
+    <div style="font-size:12px; color:var(--muted); margin-left:8px;">Needs diversity</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- OPPORTUNITIES -->
+<div class="section">
+  <p class="section-label">Section 05</p>
+  <h2 class="section-title">Growth Opportunities</h2>
+
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="number">01</div>
+      <h4>Targeted Local Ads</h4>
+      <p>Boost top-performing reels with ₹500–₹2000/week targeting Coimbatore food lovers aged 18–35. Even a small budget can 5× the reach of organic content.</p>
+    </div>
+    <div class="opp-card">
+      <div class="number">02</div>
+      <h4>Caption & Hashtag Overhaul</h4>
+      <p>Add strong hooks in first 125 characters. Use local discovery phrases like "cafe Coimbatore", "bakehouse Tamil Nadu". Mix niche + mid-size hashtags per post.</p>
+    </div>
+    <div class="opp-card">
+      <div class="number">03</div>
+      <h4>Influencer Collabs</h4>
+      <p>Partner with 3–5 Coimbatore food micro-influencers (5K–50K followers). One collab reel can deliver 10,000+ new impressions organically.</p>
+    </div>
+    <div class="opp-card">
+      <div class="number">04</div>
+      <h4>UGC Strategy</h4>
+      <p>Encourage customers to post and tag @cafe.locus. Repost the best ones to Stories & Feed. UGC builds trust and creates free content at scale.</p>
+    </div>
+    <div class="opp-card">
+      <div class="number">05</div>
+      <h4>Series Content</h4>
+      <p>Create recurring content series: "Monday Pastry Drop", "Our Bakers", "Seasonal Menu Reveal". Series build habit and make followers return weekly.</p>
+    </div>
+    <div class="opp-card">
+      <div class="number">06</div>
+      <h4>Engagement Loops</h4>
+      <p>End every caption with a question or poll. "Which would you order — croissant or pain au chocolat? 🥐" Simple CTAs can triple comment counts.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- HOW WE HELP -->
+<div class="section">
+  <p class="section-label">Section 06</p>
+  <h2 class="section-title">How Skill Star Can Help</h2>
+  <p style="font-size:14px; color:var(--muted); margin-bottom:30px; max-width:600px;">We don't just manage social media — we build growth systems that turn great content into real customers and brand loyalty.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📸</div>
+      <h4>Content Strategy & Planning</h4>
+      <p>Monthly content calendar with varied formats — reels, carousels, stories, UGC — mapped to your menu, seasons & events.</p>
+      <div class="service-tags">
+        <span class="stag">Content Calendar</span>
+        <span class="stag">Reel Scripts</span>
+        <span class="stag">Story Templates</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h4>Caption & Hashtag Writing</h4>
+      <p>SEO-optimised captions with discovery phrases, strong hooks & CTAs. Rotating hashtag sets of 3–10 tags per post for maximum reach.</p>
+      <div class="service-tags">
+        <span class="stag">Caption Writing</span>
+        <span class="stag">Hashtag Research</span>
+        <span class="stag">Local SEO</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📢</div>
+      <h4>Paid Advertising</h4>
+      <p>Instagram & Facebook ad campaigns targeting Coimbatore food lovers. We boost your best content at the right time to the right audience.</p>
+      <div class="service-tags">
+        <span class="stag">Meta Ads</span>
+        <span class="stag">Reel Boosts</span>
+        <span class="stag">Lead Ads</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h4>Influencer Marketing</h4>
+      <p>Identify, connect & manage collaborations with Coimbatore food micro-influencers to expand your reach authentically.</p>
+      <div class="service-tags">
+        <span class="stag">Micro Influencers</span>
+        <span class="stag">Collab Reels</span>
+        <span class="stag">Review Campaigns</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h4>Monthly Analytics Report</h4>
+      <p>Detailed monthly performance reports tracking followers, reach, engagement rate, top posts & ad ROI with clear action points.</p>
+      <div class="service-tags">
+        <span class="stag">Growth Tracking</span>
+        <span class="stag">ROI Report</span>
+        <span class="stag">Insights</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h4>Brand Upscaling</h4>
+      <p>Elevate Locus from a local café to a Coimbatore landmark brand — consistent tone, aesthetic, storytelling and community building.</p>
+      <div class="service-tags">
+        <span class="stag">Brand Voice</span>
+        <span class="stag">Visual Identity</span>
+        <span class="stag">Community</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <p style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px;">Ready to Grow?</p>
+  <h2>Let's Turn Cafe Locus Into<br>Coimbatore's Most Loved Brand</h2>
+  <p>Your content is already great. What's missing is the strategy, amplification & consistency to make it work harder for you every single day.</p>
+  <a href="#" class="cta-btn">Get Started with Skill Star</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px;"><strong>Skill Star Digital Solutions</strong></p>
+  <p>This audit report is confidential and prepared exclusively for Cafe Locus · June 2026</p>
+  <p style="margin-top:8px; font-size:11px;">Data sourced from public Instagram profile @cafe.locus</p>
+</footer>
+
+</body>
+</html>
